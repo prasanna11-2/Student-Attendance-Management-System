@@ -34,6 +34,12 @@ function Sidebar() {
           </Link>
         </li>
 
+        <li className="nav-item mb-3">
+          <Link to="/attendance-reports" className="nav-link text-white">
+            📋 Attendance Reports
+          </Link>
+        </li>
+
         <li className="nav-item">
           <Link to="/reports" className="nav-link text-white">
             📊 Reports
