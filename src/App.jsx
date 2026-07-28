@@ -1,178 +1,386 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
+
 import Login from "./pages/Login";
+
 import Dashboard from "./pages/Dashboard";
+
 import Students from "./pages/Students";
+
 import Teachers from "./pages/Teachers";
+
 import Attendance from "./pages/Attendance";
+
 import Reports from "./pages/Reports";
+
 import AttendanceReports from "./pages/AttendanceReports";
+
 import StudentProfile from "./pages/StudentProfile";
+
+import MyAttendance from "./pages/MyAttendance";
+
 
 import ProtectedRoute from "./components/ProtectedRoute";
 
 
-function App() {
 
-  return (
 
-    <BrowserRouter>
 
-      <Routes>
+function App(){
 
 
-        {/* Public Route */}
+return(
 
-        <Route 
-          path="/" 
-          element={<Login />} 
-        />
 
+<BrowserRouter>
 
 
-        {/* Protected Routes */}
+<Routes>
 
 
-        <Route
 
-          path="/dashboard"
 
-          element={
 
-            <ProtectedRoute>
+{/* PUBLIC */}
 
-              <Dashboard />
+<Route
 
-            </ProtectedRoute>
+path="/"
 
-          }
+element={<Login />}
 
-        />
+/>
 
 
 
 
-        <Route
 
-          path="/students"
 
-          element={
 
-            <ProtectedRoute>
 
-              <Students />
+{/* =====================
+    ALL USERS
+===================== */}
 
-            </ProtectedRoute>
 
-          }
 
-        />
+<Route
 
+path="/dashboard"
 
+element={
 
 
-        <Route
+<ProtectedRoute
 
-          path="/teachers"
+roles={[
 
-          element={
+"Admin",
 
-            <ProtectedRoute>
+"Teacher",
 
-              <Teachers />
+"Student"
 
-            </ProtectedRoute>
+]}
 
-          }
+>
 
-        />
 
+<Dashboard />
 
 
+</ProtectedRoute>
 
-        <Route
-
-          path="/attendance"
-
-          element={
-
-            <ProtectedRoute>
-
-              <Attendance />
-
-            </ProtectedRoute>
-
-          }
-
-        />
-
-
-
-
-        <Route
-
-          path="/reports"
-
-          element={
-
-            <ProtectedRoute>
-
-              <Reports />
-
-            </ProtectedRoute>
-
-          }
-
-        />
-
-
-
-
-        <Route
-
-          path="/attendance-reports"
-
-          element={
-
-            <ProtectedRoute>
-
-              <AttendanceReports />
-
-            </ProtectedRoute>
-
-          }
-
-        />
-
-
-
-
-        <Route
-
-          path="/student-profile/:id"
-
-          element={
-
-            <ProtectedRoute>
-
-              <StudentProfile />
-
-            </ProtectedRoute>
-
-          }
-
-        />
-
-
-
-      </Routes>
-
-
-    </BrowserRouter>
-
-  );
 
 }
+
+/>
+
+
+
+
+
+
+
+
+
+{/* =====================
+    ADMIN ONLY
+===================== */}
+
+
+
+<Route
+
+path="/students"
+
+element={
+
+
+<ProtectedRoute
+
+roles={[
+
+"Admin"
+
+]}
+
+>
+
+
+<Students />
+
+
+</ProtectedRoute>
+
+
+}
+
+/>
+
+
+
+
+
+
+
+<Route
+
+path="/teachers"
+
+element={
+
+
+<ProtectedRoute
+
+roles={[
+
+"Admin"
+
+]}
+
+>
+
+
+<Teachers />
+
+
+</ProtectedRoute>
+
+
+}
+
+/>
+
+
+
+
+
+
+
+
+
+{/* =====================
+    ADMIN + TEACHER
+===================== */}
+
+
+
+<Route
+
+path="/attendance"
+
+element={
+
+
+<ProtectedRoute
+
+roles={[
+
+"Admin",
+
+"Teacher"
+
+]}
+
+>
+
+
+<Attendance />
+
+
+</ProtectedRoute>
+
+
+}
+
+/>
+
+
+
+
+
+
+
+<Route
+
+path="/attendance-reports"
+
+element={
+
+
+<ProtectedRoute
+
+roles={[
+
+"Admin",
+
+"Teacher"
+
+]}
+
+>
+
+
+<AttendanceReports />
+
+
+</ProtectedRoute>
+
+
+}
+
+/>
+
+
+
+
+
+
+
+<Route
+
+path="/reports"
+
+element={
+
+
+<ProtectedRoute
+
+roles={[
+
+"Admin",
+
+"Teacher"
+
+]}
+
+>
+
+
+<Reports />
+
+
+</ProtectedRoute>
+
+
+}
+
+/>
+
+
+
+
+
+
+
+
+
+{/* =====================
+    STUDENT ONLY
+===================== */}
+
+
+
+<Route
+
+path="/student-profile"
+
+element={
+
+
+<ProtectedRoute
+
+roles={[
+
+"Student"
+
+]}
+
+>
+
+
+<StudentProfile />
+
+
+</ProtectedRoute>
+
+
+}
+
+/>
+
+
+
+
+
+
+
+<Route
+
+path="/my-attendance"
+
+element={
+
+
+<ProtectedRoute
+
+roles={[
+
+"Student"
+
+]}
+
+>
+
+
+<MyAttendance />
+
+
+</ProtectedRoute>
+
+
+}
+
+/>
+
+
+
+
+
+
+
+</Routes>
+
+
+</BrowserRouter>
+
+
+);
+
+
+}
+
 
 
 export default App;

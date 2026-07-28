@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
 
 import Navbar from "../components/Navbar";
 import Sidebar from "../components/Sidebar";
@@ -9,54 +8,69 @@ import api from "../services/api";
 function StudentProfile() {
 
 
-    const { id } = useParams();
-
-
     const [studentData, setStudentData] = useState(null);
 
     const [loading, setLoading] = useState(true);
 
 
 
-
     useEffect(() => {
 
-        fetchStudentAttendance();
+        fetchStudentProfile();
 
-    }, [id]);
-
-
+    }, []);
 
 
 
-    const fetchStudentAttendance = async () => {
+
+
+    const fetchStudentProfile = async () => {
 
 
         try {
 
 
-            const response = await api.get(
-                `/attendance/student/${id}`
+            const user = JSON.parse(
+                localStorage.getItem("user")
             );
 
 
+
             console.log(
-                "Student Profile Data:",
+                "Logged User:",
+                user
+            );
+
+
+
+            const email = user.email;
+
+
+
+            const response = await api.get(
+
+                `/attendance/student/profile/${email}`
+
+            );
+
+
+
+            console.log(
+                "Student Profile:",
                 response.data
             );
 
 
 
-            // Backend returns object
             setStudentData(response.data);
 
 
 
-        } catch (error) {
+        } catch(error) {
 
 
             console.log(
-                "Error fetching student:",
+                "Profile Error:",
                 error
             );
 
@@ -85,7 +99,6 @@ function StudentProfile() {
             <Navbar />
 
 
-
             <div className="d-flex">
 
 
@@ -98,35 +111,43 @@ function StudentProfile() {
 
 
                     {
-                        loading ? (
+                        loading ?
 
+
+                        (
 
                             <h5>
                                 Loading student details...
                             </h5>
 
+                        )
 
 
-                        ) : !studentData ? (
+                        : !studentData ?
 
+
+                        (
 
                             <h5>
                                 Student not found
                             </h5>
 
+                        )
 
 
-                        ) : (
+                        :
 
 
+                        (
 
                             <>
 
 
                                 <h2 className="mb-4">
-                                    Student Profile
-                                </h2>
 
+                                    Student Profile
+
+                                </h2>
 
 
 
@@ -136,11 +157,9 @@ function StudentProfile() {
 
                                     <h4>
 
-                                        {studentData.student?.name}
+                                        {studentData.student.name}
 
                                     </h4>
-
-
 
 
 
@@ -152,11 +171,9 @@ function StudentProfile() {
 
                                         {" "}
 
-                                        {studentData.student?.rollNumber}
+                                        {studentData.student.rollNumber}
 
                                     </p>
-
-
 
 
 
@@ -168,11 +185,9 @@ function StudentProfile() {
 
                                         {" "}
 
-                                        {studentData.student?.email}
+                                        {studentData.student.email}
 
                                     </p>
-
-
 
 
 
@@ -184,10 +199,9 @@ function StudentProfile() {
 
                                         {" "}
 
-                                        {studentData.student?.department}
+                                        {studentData.student.department}
 
                                     </p>
-
 
 
 
@@ -198,8 +212,10 @@ function StudentProfile() {
 
 
 
-                                <h4 className="mb-3">
+                                <h4>
+
                                     Attendance History
+
                                 </h4>
 
 
@@ -207,7 +223,7 @@ function StudentProfile() {
 
 
 
-                                <table className="table table-bordered table-striped">
+                                <table className="table table-bordered table-striped mt-3">
 
 
                                     <thead className="table-dark">
@@ -234,71 +250,36 @@ function StudentProfile() {
 
 
 
-
-
                                     <tbody>
 
 
+                                    {
 
-                                        {
-                                            studentData.attendance?.length > 0 ? (
-
-
-                                                studentData.attendance.map(
-                                                    (record, index) => (
+                                        studentData.attendance.length > 0 ?
 
 
+                                        studentData.attendance.map(
 
-                                                        <tr key={index}>
-
-
-                                                            <td>
+                                            (record,index)=>(
 
 
-                                                                {
-                                                                    new Date(
-                                                                        record.date
-                                                                    ).toLocaleDateString()
-                                                                }
+                                                <tr key={index}>
 
 
-                                                            </td>
+                                                    <td>
+
+                                                        {
+                                                            new Date(
+                                                                record.date
+                                                            ).toLocaleDateString()
+                                                        }
+
+                                                    </td>
 
 
+                                                    <td>
 
-                                                            <td>
-
-
-                                                                {record.status}
-
-
-                                                            </td>
-
-
-
-                                                        </tr>
-
-
-
-                                                    )
-                                                )
-
-
-
-                                            ) : (
-
-
-
-                                                <tr>
-
-
-                                                    <td
-                                                        colSpan="2"
-                                                        className="text-center"
-                                                    >
-
-                                                        No attendance records found
-
+                                                        {record.status}
 
                                                     </td>
 
@@ -307,12 +288,36 @@ function StudentProfile() {
 
 
                                             )
-                                        }
+
+                                        )
+
+
+                                        :
+
+
+                                        (
+
+                                            <tr>
+
+                                                <td
+                                                colSpan="2"
+                                                className="text-center"
+                                                >
+
+                                                    No attendance records found
+
+                                                </td>
+
+
+                                            </tr>
+
+                                        )
+
+                                    }
 
 
 
                                     </tbody>
-
 
 
                                 </table>
@@ -320,15 +325,12 @@ function StudentProfile() {
 
 
 
-
                             </>
-
 
 
                         )
 
                     }
-
 
 
 
@@ -341,8 +343,8 @@ function StudentProfile() {
 
 
 
-
         </>
+
 
     );
 
