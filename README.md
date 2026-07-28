@@ -1,18 +1,126 @@
-# React + Vite
+# Student Attendance Management System - Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 📌 Project Overview
 
-Currently, two official plugins are available:
+The Student Attendance Management System is a MERN Stack web application that helps educational institutions manage student attendance digitally. This frontend provides an intuitive interface for administrators and teachers to manage students, mark attendance, view reports, and monitor attendance statistics.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## 🚀 Features
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- User Login
+- JWT Authentication
+- Protected Routes
+- Dashboard with Attendance Statistics
+- Student Management (Add, Edit, Delete, View)
+- Attendance Management
+- Attendance Reports
+- Student Profile with Attendance History
+- Responsive User Interface
 
-Note: This will impact Vite dev & build performances.
+---
 
-## Expanding the ESLint configuration
+## 🛠️ Technologies Used
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- React.js
+- React Router DOM
+- Axios
+- Bootstrap 5
+- JavaScript (ES6)
+- HTML5
+- CSS3
+
+---
+
+## 📂 Project Structure
+
+```
+student-attendance-frontend
+│
+├── public
+├── src
+│   ├── components
+│   ├── pages
+│   ├── services
+│   ├── App.jsx
+│   └── main.jsx
+│
+├── package.json
+├── vite.config.js
+└── README.md
+```
+
+---
+
+## 🔑 Authentication
+
+- User logs in using email and password.
+- JWT token is stored in Local Storage.
+- Axios automatically sends the token with protected API requests.
+- Users without a valid token are redirected to the Login page.
+
+---
+
+## 📱 Modules
+
+### Login
+- Secure user login
+- JWT authentication
+
+### Dashboard
+- Total Students
+- Present Students
+- Absent Students
+- Attendance Percentage
+
+### Students
+- Add Student
+- Edit Student
+- Delete Student
+- View Student Details
+
+### Attendance
+- Mark Attendance
+- Update Attendance
+- Delete Attendance
+
+### Attendance Reports
+- Search Students
+- Filter by Attendance Status
+- View Individual Student Attendance History
+
+---
+
+## ⚙️ Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/prasanna11-2/student-attendance-frontend.git
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+---
+
+## 🔗 Backend Repository
+
+The backend for this project is available at:
+
+https://github.com/prasanna11-2/student-attendance-backend
+
+---
+
+## 👨‍💻 Developed By
+
+**S.Lakshmi Prasanna**
