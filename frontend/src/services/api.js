@@ -1,9 +1,8 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "http://localhost:5000/api",
+  baseURL: "https://student-attendance-backend1.onrender.com/api",
 });
-
 
 // ==========================
 // Axios Request Interceptor
@@ -18,9 +17,7 @@ api.interceptors.request.use(
 
     // If token exists, attach it to every request
     if (token) {
-
       config.headers.Authorization = `Bearer ${token}`;
-
     }
 
     return config;
@@ -28,9 +25,7 @@ api.interceptors.request.use(
   },
 
   (error) => {
-
     return Promise.reject(error);
-
   }
 
 );
